@@ -1,5 +1,19 @@
 While they help a lot one needs to know what is going on because using them requires changing a mindset from Kernel/evaluation centered to FrontEnd/DynamicModule life cycle centered. Will explain what I mean by that.
 
+# Big picture (so far)
+
+- `FrontEndModule[expr]` evaluates and parses `expr` in order to replace `FrontEndSymbols` with real symbols, it also gathers them in order to scope those real symbols in `DynamicModule`. This implies that only explicitly found `FrontEndSymbols` will be scoped/work properly. Support for manual/ad hoc declarations is on todo list.
+
+- `FrontEndModule` does not hold, it aims at `FrontEndSymbols` located in held gui expressions (`Dynamic`, `Button` etc). So you can declare a `Table` of `Sliders` which use `FrontEndSymbols` and they will be nicely replaced.
+
+- Regular evaluation of `FrontEndSymbol[...]` should fail. It only makes sense when evaluated from within a `DynamicModule`. That is evaluations sent from `Initialization`, `Dynamic`, `Button` or other controllers actions.
+
+- `FrontEndSymbol[...], when evaluated in `DynamicModule`, returns the value as any other symbol e.g. one can do `x = Echo @ FrontEndSymbol[...]` etc.
+
+- but `FrontEndSymbol[...]` can not be used as any other symbol. To set its value only regular `Set` can be used. `FrontEndSymbol[...] = whatever`. Support for more values types and bulk assignments is in on the todo list.
+
+# Details
+
 ## `FrontEndModule` 
 
 `FrontEndModule[expr]` **evaluates** `expr` and then replaces `FrontEndSymbol[_String, _String|_Integer ..]` with appropriate symbols. 
