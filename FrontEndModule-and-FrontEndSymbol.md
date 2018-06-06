@@ -32,6 +32,8 @@ FrontEndModule @ DynamicModule[{i = 2}
 ```
 where `i` is another variable because `FrontEndSymbol` has `UpValues` that will manage this. Assuming `i` is a string or an integer when you click the button.
 
+`UpValues` are limited so you can't assume `_FrontEndSymbol` will behave like regular symbol. **Currently you can only `Set` value.**
+
 But whatever you do with `FrontEndSymbol` it only makes sense from within **created/instanciated** `DynamicModuleBox`. That means you can't:
 
 ```Mathematica
