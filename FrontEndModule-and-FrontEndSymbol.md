@@ -1,6 +1,6 @@
 While they help a lot one needs to know what is going on because using them requires changing a mindset from Kernel/evaluation centered to FrontEnd/DynamicModule life cycle centered. Will explain what I mean by that.
 
-# `FrontEndModule` 
+## `FrontEndModule` 
 
 `FrontEndModule[expr]` **evaluates** `expr` and then replaces `FrontEndSymbol[_String, _String|_Integer ..]` with appropriate symbols. 
 
@@ -18,7 +18,7 @@ DynamicModule[{ name1, name2, ..., name10}
 ]
 ```
 
-# `FrontEndSymbol`
+## `FrontEndSymbol`
 
 `FrontEndSymbol` can be used in **unevaluated** parts of your view (`Dynamic[here], Button["lbl", here,...], Initialization:>(here)`) where `FrontEndModule` will replace it with symbols.
 
