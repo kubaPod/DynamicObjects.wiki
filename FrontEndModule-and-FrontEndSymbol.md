@@ -8,7 +8,7 @@ While they help a lot one needs to know what is going on because using them requ
 
 - Regular evaluation of `FrontEndSymbol[...]` should fail. It only makes sense when evaluated from within a `DynamicModule`. That is evaluations sent from `Initialization`, `Dynamic`, `Button` or other controllers actions.
 
-- `FrontEndSymbol[...], when evaluated in `DynamicModule`, returns the value as any other symbol e.g. one can do `x = Echo @ FrontEndSymbol[...]` etc.
+- `FrontEndSymbol[...]`, when evaluated in `DynamicModule`, returns the value as any other symbol e.g. one can do `x = Echo @ FrontEndSymbol[...]` etc.
 
 - but `FrontEndSymbol[...]` can not be used as any other symbol. To set its value only regular `Set` can be used. `FrontEndSymbol[...] = whatever`. Support for more values types and bulk assignments is in on the todo list.
 
